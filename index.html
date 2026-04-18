@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة المعلم الذكي | البرنامج التدريبي</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --bg-soft:#111a2e;
+      --panel:#16213a;
+      --panel-2:#1d2b4a;
+      --line:rgba(255,255,255,.1);
+      --text:#eef4ff;
+      --muted:#b7c6e0;
+      --primary:#5b7cff;
+      --primary-2:#7a5cff;
+      --accent:#16c2a3;
+      --warning:#f59e0b;
+      --danger:#ef4444;
+      --shadow:0 20px 50px rgba(0,0,0,.28);
+      --radius:22px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"Tahoma","Arial",sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(91,124,255,.18), transparent 26%),
+        radial-gradient(circle at top left, rgba(22,194,163,.12), transparent 22%),
+        linear-gradient(180deg, #0b1220 0%, #0c1426 45%, #0a1020 100%);
+      color:var(--text);
+      min-height:100vh;
+    }
+
+    a{color:inherit;text-decoration:none}
+    .hidden{display:none !important}
+
+    .app{
+      max-width:1300px;
+      margin:0 auto;
+      padding:24px;
+    }
+
+    .hero{
+      background:linear-gradient(135deg, rgba(91,124,255,.18), rgba(22,194,163,.12));
+      border:1px solid var(--line);
+      border-radius:30px;
+      padding:30px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .hero::before{
+      content:"";
+      position:absolute;
+      width:320px;height:320px;
+      background:radial-gradient(circle, rgba(255,255,255,.12), transparent 65%);
+      top:-120px;left:-120px;
+      pointer-events:none;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 14px;
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:999px;
+      background:rgba(255,255,255,.05);
+      color:#dbeafe;
+      font-size:14px;
+      margin-bottom:16px;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.45fr .95fr;
+      gap:22px;
+      align-items:stretch;
+    }
+
+    h1,h2,h3,h4,p{margin:0}
+    h1{font-size:40px;line-height:1.25;margin-bottom:14px}
+    h2{font-size:28px;margin-bottom:14px}
+    h3{font-size:20px;margin-bottom:10px}
+    p{
+      color:var(--muted);
+      line-height:1.9;
+      font-size:16px;
+    }
+
+    .hero-actions,.nav-actions,.card-actions,.tool-actions,.survey-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+    }
+
+    .btn{
+      border:none;
+      border-radius:14px;
+      padding:13px 18px;
+      font-size:15px;
+      font-weight:700;
+      cursor:pointer;
+      transition:.2s ease;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{
+      background:linear-gradient(135deg,var(--primary),var(--primary-2));
+      color:#fff;
+      box-shadow:0 12px 25px rgba(91,124,255,.3);
+    }
+    .btn-secondary{
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .btn-success{background:linear-gradient(135deg,#11b48f,#1496aa);color:#fff}
+    .btn-warning{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff}
+    .btn-danger{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff}
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:14px;
+      margin-top:10px;
+    }
+    .stat{
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:18px;
+      padding:18px;
+    }
+    .stat strong{display:block;font-size:28px;margin-bottom:6px}
+    .stat span{color:var(--muted);font-size:14px}
+
+    .shell{
+      display:grid;
+      grid-template-columns:280px 1fr;
+      gap:20px;
+      margin-top:20px;
+    }
+
+    .sidebar,.panel{
+      background:rgba(17,26,46,.85);
+      backdrop-filter:blur(10px);
+      border:1px solid var(--line);
+      border-radius:26px;
+      box-shadow:var(--shadow);
+    }
+
+    .sidebar{
+      padding:18px;
+      position:sticky;
+      top:18px;
+      height:fit-content;
+    }
+
+    .brand{
+      padding:12px 12px 18px;
+      border-bottom:1px solid var(--line);
+      margin-bottom:14px;
+    }
+    .brand h3{font-size:22px}
+    .brand p{font-size:14px;margin-top:8px}
+
+    .nav-btn{
+      width:100%;
+      text-align:right;
+      padding:14px 16px;
+      margin:6px 0;
+      border-radius:16px;
+      border:1px solid transparent;
+      background:transparent;
+      color:var(--text);
+      cursor:pointer;
+      font-size:15px;
+      transition:.18s ease;
+    }
+    .nav-btn:hover,.nav-btn.active{
+      background:rgba(255,255,255,.06);
+      border-color:rgba(255,255,255,.08);
+    }
+
+    .panel{
+      padding:24px;
+      min-height:740px;
+    }
+
+    .section{display:none}
+    .section.active{display:block;animation:fade .25s ease}
+    @keyframes fade{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+    .grid-2,.grid-3,.grid-4{
+      display:grid;
+      gap:16px;
+    }
+    .grid-2{grid-template-columns:repeat(2,1fr)}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .grid-4{grid-template-columns:repeat(4,1fr)}
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:22px;
+      padding:20px;
+    }
+
+    .list{padding-right:18px;margin:0}
+    .list li{margin:8px 0;color:var(--muted);line-height:1.85}
+
+    .module-card{
+      cursor:pointer;
+      transition:.2s ease;
+      position:relative;
+      overflow:hidden;
+    }
+    .module-card:hover{transform:translateY(-3px);border-color:rgba(91,124,255,.45)}
+    .module-card small{color:#9db2d9;display:block;margin-bottom:10px}
+    .tag{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      background:rgba(91,124,255,.16);
+      color:#d6e0ff;
+      font-size:12px;
+      margin-left:6px;
+      margin-top:8px;
+    }
+
+    .module-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      margin-bottom:14px;
+    }
+
+    .module-content .block{margin-bottom:18px}
+    .module-content .block h4{margin-bottom:8px;font-size:17px}
+
+    .prompt-box{
+      background:#0b1325;
+      border:1px dashed rgba(255,255,255,.18);
+      border-radius:18px;
+      padding:14px;
+      color:#e8f0ff;
+      line-height:1.9;
+      font-size:15px;
+      white-space:pre-wrap;
+    }
+
+    .prompt-card .prompt-box{min-height:150px}
+
+    .tool-card{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      min-height:250px;
+    }
+    .tool-card h3{margin-bottom:0}
+    .tool-meta{
+      display:flex;flex-wrap:wrap;gap:8px
+    }
+
+    .tool-link{
+      margin-top:auto;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding:12px 14px;
+      border-radius:14px;
+      background:linear-gradient(135deg,var(--primary),var(--primary-2));
+      color:#fff;
+      font-weight:700;
+    }
+
+    .survey-intro{
+      margin-bottom:18px;
+      background:rgba(22,194,163,.08);
+      border:1px solid rgba(22,194,163,.18);
+      border-radius:18px;
+      padding:16px;
+    }
+
+    .field,.question{
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:18px;
+      padding:16px;
+      margin-bottom:14px;
+    }
+
+    label{display:block;margin-bottom:8px;font-weight:700}
+    input[type="text"], select, textarea{
+      width:100%;
+      background:#0d1730;
+      color:var(--text);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:12px;
+      padding:12px 13px;
+      font-size:15px;
+    }
+
+    .likert{
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:10px;
+      margin-top:12px;
+    }
+    .likert label{
+      margin:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      background:#0d1730;
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:14px;
+      padding:12px 8px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.5;
+      cursor:pointer;
+      min-height:72px;
+    }
+    .likert input{display:none}
+    .likert input:checked + span{
+      color:#fff;
+      font-weight:700;
+    }
+    .likert label:has(input:checked){
+      border-color:rgba(91,124,255,.8);
+      background:rgba(91,124,255,.16);
+    }
+
+    .result-box{
+      background:rgba(91,124,255,.08);
+      border:1px solid rgba(91,124,255,.2);
+      border-radius:20px;
+      padding:18px;
+      margin-top:18px;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:14px;
+      overflow:hidden;
+      border-radius:18px;
+    }
+    th,td{
+      padding:12px 10px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      text-align:right;
+      font-size:14px;
+    }
+    th{color:#dbeafe;background:rgba(255,255,255,.05)}
+    td{color:var(--muted)}
+
+    .certificate{
+      background:linear-gradient(135deg, rgba(91,124,255,.12), rgba(22,194,163,.10));
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:28px;
+      padding:28px;
+      text-align:center;
+    }
+    .certificate h2{font-size:36px}
+    .certificate-name{
+      font-size:28px;
+      color:#fff;
+      margin:16px 0;
+      font-weight:700;
+    }
+
+    .footer-note{
+      margin-top:18px;
+      font-size:13px;
+      color:#9fb1d3;
+    }
+
+    .small{font-size:13px;color:#a9bddf}
+    .muted{color:var(--muted)}
+    .divider{
+      height:1px;
+      background:var(--line);
+      margin:18px 0;
+    }
+
+    @media (max-width: 1080px){
+      .shell,.hero-grid,.grid-4,.grid-3{grid-template-columns:1fr}
+      .sidebar{position:static}
+    }
+    @media (max-width: 780px){
+      .grid-2{grid-template-columns:1fr}
+      .likert{grid-template-columns:1fr}
+      h1{font-size:30px}
+      .panel{padding:18px}
+      .hero{padding:22px}
+      .app{padding:16px}
+    }
+
+    .designer-credit{
+      margin:10px 0 0;
+      color:#d9e6ff;
+      font-size:15px;
+      font-weight:700;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      display:inline-block;
+      padding:10px 14px;
+      border-radius:14px;
+    }
+
+    .credit-strip{
+      margin:10px 0 18px;
+      display:inline-block;
+      padding:10px 14px;
+      border-radius:14px;
+      background:rgba(91,124,255,.14);
+      border:1px solid rgba(91,124,255,.28);
+      color:#dbe7ff;
+      font-weight:700;
+      font-size:14px;
+    }
+
+    .site-footer{
+      margin-top:20px;
+      text-align:center;
+      color:#9fb0cf;
+      font-size:13px;
+      padding:18px 12px 6px;
+    }
+
+    @media print{
+      body{background:#fff;color:#000}
+      .sidebar,.hero,.no-print{display:none !important}
+      .shell{display:block}
+      .panel,.certificate,.card,.field,.question{box-shadow:none;border:1px solid #ddd;background:#fff;color:#000}
+      p,li,td,th,.muted,.small{color:#333 !important}
+      .section{display:none !important}
+      #certificate.section{display:block !important}
+      #certificate{page-break-inside:avoid}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="badge">🎓 منصة تدريبية احترافية للمعلمين</div>
+          <h1>منصة المعلم الذكي لاستخدام أدوات الذكاء الاصطناعي التوليدي في التعليم</h1>
+          <p>
+            نسخة مطورة تشمل المحتوى التدريبي، الشرح التفصيلي، الأنشطة التطبيقية، Prompts جاهزة للاستخدام،
+            أدوات الذكاء الاصطناعي التوليدي، والاستبيان القبلي والبعدي مع حفظ نتائج المستخدم داخل المتصفح.
+          </p>
+          <div class="hero-actions" style="margin-top:18px">
+            <button class="btn btn-primary" onclick="showSection('dashboard')">ابدأ من الصفحة الرئيسية</button>
+            <button class="btn btn-secondary" onclick="showSection('preSurvey')">الانتقال إلى الاستبيان القبلي</button>
+          </div>
+        </div>
+        <div>
+          <div class="stats">
+            <div class="stat">
+              <strong>4</strong>
+              <span>أدوات ذكاء اصطناعي توليدي</span>
+            </div>
+            <div class="stat">
+              <strong>4</strong>
+              <span>وحدات تدريبية متكاملة</span>
+            </div>
+            <div class="stat">
+              <strong>قبلي / بعدي</strong>
+              <span>قياس قبل التطبيق وبعده</span>
+            </div>
+            <div class="stat">
+              <strong>حفظ محلي</strong>
+              <span>نتائج المستخدم لا تضيع بعد الإغلاق</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="shell">
+      <aside class="sidebar no-print">
+        <div class="brand">
+          <h3>المعلم الذكي</h3>
+          <p>منصة تدريبية تفاعلية قابلة للاستخدام في التطبيق العملي للبرنامج.</p>
+          <p><strong>إعداد وتصميم:</strong> Ahmed</p>
+        </div>
+
+        <button class="nav-btn active" data-target="dashboard" onclick="showSection('dashboard', this)">🏠 الصفحة الرئيسية</button>
+        <button class="nav-btn" data-target="guide" onclick="showSection('guide', this)">🧭 دليل المتدرب</button>
+        <button class="nav-btn" data-target="modules" onclick="showSection('modules', this)">📚 الوحدات التدريبية</button>
+        <button class="nav-btn" data-target="prompts" onclick="showSection('prompts', this)">✍️ Prompts جاهزة</button>
+        <button class="nav-btn" data-target="tools" onclick="showSection('tools', this)">🤖 أدوات الذكاء الاصطناعي</button>
+        <button class="nav-btn" data-target="preSurvey" onclick="showSection('preSurvey', this)">📊 الاستبيان القبلي</button>
+        <button class="nav-btn" data-target="postSurvey" onclick="showSection('postSurvey', this)">📈 الاستبيان البعدي</button>
+        <button class="nav-btn" data-target="results" onclick="showSection('results', this)">💾 نتائج المستخدم</button>
+        <button class="nav-btn" data-target="certificate" onclick="showSection('certificate', this)">🏆 شهادة الإتمام</button>
+      </aside>
+
+      <main class="panel">
+        <section id="dashboard" class="section active">
+          <h2>البرنامج التدريبي</h2>
+          <div class="credit-strip">إعداد وتصميم البرنامج: Ahmed</div>
+          <p>
+            صُممت هذه النسخة لتكون أكثر احترافية من الملف الأصلي، مع الحفاظ على جميع عناصره الأساسية وتوسيعها
+            لتصبح منصة تدريبية متكاملة مناسبة للتطبيق العملي. تحتوي المنصة على محتوى تدريبي، شرح داخل كل وحدة،
+            تطبيقات عملية، أدوات الذكاء الاصطناعي التوليدي، Prompts جاهزة، واستبيان قبلي وبعدي مع حفظ النتائج.
+          </p>
+
+          <div class="grid-2" style="margin-top:18px">
+            <div class="card">
+              <h3>أهداف البرنامج</h3>
+              <ul class="list">
+                <li>تعريف المعلمين بمفهوم الذكاء الاصطناعي التوليدي واستخداماته التعليمية.</li>
+                <li>تنمية مهارات تخطيط الدروس والأنشطة والتقويم باستخدام الأدوات الحديثة.</li>
+                <li>تعزيز الاستخدام المسؤول من خلال التحقق، الخصوصية، والرقابة البشرية.</li>
+                <li>إتاحة تجربة عملية مباشرة باستخدام ChatGPT وGemini وCopilot وClaude.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>مكونات النسخة الحالية</h3>
+              <ul class="list">
+                <li>وحدات تدريبية مفصلة بدل الوصف المختصر السابق.</li>
+                <li>قسم مستقل للأدوات مع روابط استخدام مباشرة.</li>
+                <li>Prompts جاهزة للنسخ داخل المنصة.</li>
+                <li>استبيان قبلي وبعدي بالعربية مع تخزين محلي للنتائج.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:16px">
+            <h3>خطوات الاستخدام</h3>
+            <div class="grid-4" style="margin-top:12px">
+              <div class="card">
+                <strong>1</strong>
+                <p>أدخل اسم المتدرب والبيانات الأساسية.</p>
+              </div>
+              <div class="card">
+                <strong>2</strong>
+                <p>أجب عن الاستبيان القبلي لحفظ خط الأساس.</p>
+              </div>
+              <div class="card">
+                <strong>3</strong>
+                <p>ادرس الوحدات ونفذ الأنشطة وجرّب الأدوات.</p>
+              </div>
+              <div class="card">
+                <strong>4</strong>
+                <p>أكمل الاستبيان البعدي واطبع الشهادة.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="guide" class="section">
+          <h2>دليل المتدرب</h2>
+          <div class="grid-2">
+            <div class="card">
+              <h3>مقدمة</h3>
+              <p>
+                يهدف هذا البرنامج إلى تمكين المعلم من استخدام أدوات الذكاء الاصطناعي التوليدي بطريقة عملية وواعية.
+                لا يقتصر التدريب على تقديم معلومات نظرية، بل يربط بين الشرح والتطبيق من خلال أنشطة وأوامر جاهزة
+                يمكن استخدامها مباشرة في المواقف التعليمية اليومية.
+              </p>
+            </div>
+            <div class="card">
+              <h3>تعليمات عامة</h3>
+              <ul class="list">
+                <li>ابدأ بالاستبيان القبلي قبل الاطلاع على المحتوى التدريبي.</li>
+                <li>اقرأ كل وحدة ثم نفذ النشاط التطبيقي المقترح داخلها.</li>
+                <li>استخدم الأوامر الجاهزة وخصصها وفق المادة والصف الدراسي.</li>
+                <li>أكمل الاستبيان البعدي بعد انتهاء جميع الوحدات.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:16px">
+            <h3>إرشادات الاستخدام المسؤول</h3>
+            <ul class="list">
+              <li>لا تنسخ المخرجات كما هي دون مراجعة لغوية وتربوية.</li>
+              <li>تحقق من صحة المعلومات قبل تقديمها للطلاب أو تضمينها في المادة التعليمية.</li>
+              <li>تجنب إدخال بيانات شخصية أو معلومات حساسة عن الطلاب.</li>
+              <li>اعتبر الذكاء الاصطناعي أداة مساعدة لا بديلًا عن الحكم المهني للمعلم.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="modules" class="section">
+          <h2>الوحدات التدريبية</h2>
+          <p>اختر الوحدة لعرض شرحها التفصيلي والنشاط التطبيقي والأمر الجاهز.</p>
+
+          <div class="grid-2" style="margin-top:18px">
+            <div class="card module-card" onclick="openModule(1)">
+              <small>الوحدة 1</small>
+              <h3>مدخل إلى الذكاء الاصطناعي التوليدي في التعليم</h3>
+              <p>مفهومه، خصائصه، فوائده، وحدوده في البيئة التعليمية.</p>
+              <span class="tag">مفاهيم أساسية</span><span class="tag">تعليمي</span>
+            </div>
+            <div class="card module-card" onclick="openModule(2)">
+              <small>الوحدة 2</small>
+              <h3>تخطيط الدروس وصياغة الأهداف والأنشطة</h3>
+              <p>كيفية الاستفادة من الأدوات في إعداد خطة درس واضحة ومتماسكة.</p>
+              <span class="tag">تخطيط</span><span class="tag">مخرجات تعلم</span>
+            </div>
+            <div class="card module-card" onclick="openModule(3)">
+              <small>الوحدة 3</small>
+              <h3>تصميم الأنشطة والتقويم والتغذية الراجعة</h3>
+              <p>إعداد أسئلة وأنشطة تفاعلية وتقويمات متنوعة تناسب احتياجات المتعلمين.</p>
+              <span class="tag">تقويم</span><span class="tag">أنشطة</span>
+            </div>
+            <div class="card module-card" onclick="openModule(4)">
+              <small>الوحدة 4</small>
+              <h3>الاستخدام المسؤول والتحقق من المخرجات</h3>
+              <p>الخصوصية، الدقة، التحيز، الإشراف البشري، والممارسات الآمنة.</p>
+              <span class="tag">أخلاقيات</span><span class="tag">تحقق</span>
+            </div>
+          </div>
+
+          <div id="moduleViewer" class="card hidden" style="margin-top:18px">
+            <div class="module-header">
+              <div>
+                <h3 id="moduleTitle"></h3>
+                <p id="moduleIntro" class="muted"></p>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-secondary" onclick="copyText('modulePromptText')">نسخ Prompt الوحدة</button>
+              </div>
+            </div>
+
+            <div class="module-content">
+              <div class="block">
+                <h4>المحتوى والشرح</h4>
+                <p id="moduleExplanation"></p>
+              </div>
+              <div class="block">
+                <h4>ما الذي سيتعلمه المتدرب؟</h4>
+                <ul class="list" id="moduleOutcomes"></ul>
+              </div>
+              <div class="block">
+                <h4>نشاط تطبيقي</h4>
+                <p id="moduleActivity"></p>
+              </div>
+              <div class="block">
+                <h4>Prompt جاهز</h4>
+                <div class="prompt-box" id="modulePromptText"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="prompts" class="section">
+          <h2>Prompts جاهزة داخل المنصة</h2>
+          <p>يمكن نسخ الأوامر التالية مباشرة وتخصيصها حسب المادة والصف وهدف الدرس.</p>
+
+          <div class="grid-2" style="margin-top:18px">
+            <div class="card prompt-card">
+              <h3>1) تخطيط درس</h3>
+              <div class="prompt-box" id="prompt1">أنت خبير في تصميم الدروس. أنشئ لي خطة درس لمادة [اسم المادة] للصف [الصف الدراسي] حول موضوع [اسم الموضوع]، بحيث تتضمن: الهدف العام، الأهداف السلوكية، التمهيد، خطوات الشرح، نشاطًا فرديًا، نشاطًا جماعيًا، طريقة التقويم، والواجب المنزلي. استخدم لغة واضحة ومناسبة للطلاب.</div>
+              <div class="tool-actions" style="margin-top:12px"><button class="btn btn-secondary" onclick="copyText('prompt1')">نسخ</button></div>
+            </div>
+
+            <div class="card prompt-card">
+              <h3>2) تبسيط محتوى علمي</h3>
+              <div class="prompt-box" id="prompt2">اشرح لي موضوع [اسم الموضوع] بأسلوب مبسط يناسب طلاب الصف [الصف الدراسي]، مع مثال من الحياة اليومية، وثلاثة أسئلة قصيرة للتأكد من الفهم، ونشاط تطبيقي بسيط في نهاية الشرح.</div>
+              <div class="tool-actions" style="margin-top:12px"><button class="btn btn-secondary" onclick="copyText('prompt2')">نسخ</button></div>
+            </div>
+
+            <div class="card prompt-card">
+              <h3>3) إنشاء أسئلة تقويم</h3>
+              <div class="prompt-box" id="prompt3">أنشئ لي 10 أسئلة تقويمية حول درس [اسم الدرس] للصف [الصف الدراسي] موزعة كالتالي: 3 اختيار من متعدد، 3 صح أو خطأ، 2 أكمل، 2 سؤال قصير. ثم قدّم نموذج الإجابة.</div>
+              <div class="tool-actions" style="margin-top:12px"><button class="btn btn-secondary" onclick="copyText('prompt3')">نسخ</button></div>
+            </div>
+
+            <div class="card prompt-card">
+              <h3>4) تصميم نشاط علاجي أو إثرائي</h3>
+              <div class="prompt-box" id="prompt4">بناءً على أن بعض الطلاب يواجهون صعوبة في [المهارة أو المفهوم]، اقترح نشاطًا علاجيًا مبسطًا ونشاطًا إثرائيًا للطلاب المتقدمين في مادة [اسم المادة] للصف [الصف الدراسي]، مع توضيح الهدف والخطوات والوسائل المطلوبة.</div>
+              <div class="tool-actions" style="margin-top:12px"><button class="btn btn-secondary" onclick="copyText('prompt4')">نسخ</button></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="tools" class="section">
+          <h2>أدوات الذكاء الاصطناعي التوليدي</h2>
+          <p>أُضيفت الأدوات الأربع داخل المنصة للوصول المباشر والتطبيق العملي أثناء التدريب.</p>
+
+          <div class="grid-2" style="margin-top:18px">
+            <div class="card tool-card">
+              <h3>ChatGPT</h3>
+              <p>مناسب لتوليد الخطط الدراسية، صياغة الأنشطة، تبسيط المفاهيم، وبناء أسئلة وتقويمات متنوعة.</p>
+              <div class="tool-meta">
+                <span class="tag">تخطيط</span><span class="tag">شرح</span><span class="tag">تقويم</span>
+              </div>
+              <a class="tool-link" href="https://chat.openai.com" target="_blank">فتح ChatGPT</a>
+            </div>
+
+            <div class="card tool-card">
+              <h3>Gemini</h3>
+              <p>يساعد في توليد الأفكار، إعادة الصياغة، التحليل، وتقديم بدائل متعددة للشرح أو الأنشطة.</p>
+              <div class="tool-meta">
+                <span class="tag">تحليل</span><span class="tag">بدائل</span><span class="tag">تلخيص</span>
+              </div>
+              <a class="tool-link" href="https://gemini.google.com" target="_blank">فتح Gemini</a>
+            </div>
+
+            <div class="card tool-card">
+              <h3>Copilot</h3>
+              <p>يفيد في المساعدة السريعة، اقتراح المحتوى، والبحث التفاعلي عند إعداد أمثلة أو موارد للدرس.</p>
+              <div class="tool-meta">
+                <span class="tag">بحث</span><span class="tag">صياغة</span><span class="tag">مساعدة فورية</span>
+              </div>
+              <a class="tool-link" href="https://copilot.microsoft.com" target="_blank">فتح Copilot</a>
+            </div>
+
+            <div class="card tool-card">
+              <h3>Claude</h3>
+              <p>مفيد للكتابة المطولة، إعادة التنظيم، وتحسين صياغة المحتوى والنصوص التعليمية بشكل واضح.</p>
+              <div class="tool-meta">
+                <span class="tag">كتابة</span><span class="tag">تنظيم</span><span class="tag">تحسين نصوص</span>
+              </div>
+              <a class="tool-link" href="https://claude.ai" target="_blank">فتح Claude</a>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:16px">
+            <h3>مهمة تطبيقية مقترحة</h3>
+            <p>
+              اختر أداة واحدة، ثم انسخ أحد الأوامر الجاهزة من قسم Prompts، وعدّل اسم المادة والصف الدراسي والموضوع.
+              بعد ذلك، قارن الناتج بما يحتاجه درسك الحقيقي، وعدّل المخرجات تربويًا قبل استخدامها.
+            </p>
+          </div>
+        </section>
+
+        <section id="preSurvey" class="section">
+          <h2>الاستبيان القبلي</h2>
+          <div class="survey-intro">
+            <p>
+              يُستخدم هذا الاستبيان لقياس مستوى المعرفة والممارسة قبل بدء البرنامج التدريبي. ستُحفظ الإجابات محليًا داخل المتصفح.
+            </p>
+          </div>
+
+          <form id="preSurveyForm">
+            <div class="grid-2">
+              <div class="field">
+                <label for="traineeName">اسم المتدرب</label>
+                <input type="text" id="traineeName" name="traineeName" placeholder="اكتب الاسم الكامل" required>
+              </div>
+              <div class="field">
+                <label for="subjectName">التخصص / المادة</label>
+                <input type="text" id="subjectName" name="subjectName" placeholder="مثل: لغة عربية / علوم / رياضيات">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="schoolName">المدرسة أو جهة التطبيق</label>
+              <input type="text" id="schoolName" name="schoolName" placeholder="اختياري">
+            </div>
+
+            <div id="preQuestions"></div>
+
+            <div class="survey-actions">
+              <button type="submit" class="btn btn-primary">حفظ الاستبيان القبلي</button>
+              <button type="button" class="btn btn-secondary" onclick="fillSavedIdentity()">استرجاع الاسم المحفوظ</button>
+            </div>
+          </form>
+
+          <div id="preSurveyStatus" class="result-box hidden"></div>
+        </section>
+
+        <section id="postSurvey" class="section">
+          <h2>الاستبيان البعدي</h2>
+          <div class="survey-intro">
+            <p>
+              يُطبق بعد الانتهاء من جميع الوحدات والأنشطة لقياس التطور في المعرفة والمهارة والاستخدام المسؤول.
+            </p>
+          </div>
+
+          <form id="postSurveyForm">
+            <div id="postQuestions"></div>
+            <div class="field">
+              <label for="reflection">تعليق المتدرب بعد التدريب</label>
+              <textarea id="reflection" rows="4" placeholder="ما أبرز فائدة تحققت لك من البرنامج؟"></textarea>
+            </div>
+
+            <div class="survey-actions">
+              <button type="submit" class="btn btn-success">حفظ الاستبيان البعدي</button>
+              <button type="button" class="btn btn-secondary" onclick="copyResultSummary()">نسخ ملخص النتائج</button>
+            </div>
+          </form>
+
+          <div id="postSurveyStatus" class="result-box hidden"></div>
+        </section>
+
+        <section id="results" class="section">
+          <h2>نتائج المستخدم المحفوظة</h2>
+          <p>يعرض هذا القسم آخر النتائج المحفوظة محليًا داخل المتصفح.</p>
+
+          <div class="grid-2" style="margin-top:18px">
+            <div class="card">
+              <h3>البيانات الأساسية</h3>
+              <table>
+                <tbody>
+                  <tr><th>الاسم</th><td id="resName">—</td></tr>
+                  <tr><th>التخصص</th><td id="resSubject">—</td></tr>
+                  <tr><th>المدرسة</th><td id="resSchool">—</td></tr>
+                  <tr><th>تاريخ آخر حفظ</th><td id="resDate">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card">
+              <h3>ملخص الدرجات</h3>
+              <table>
+                <thead>
+                  <tr><th>البند</th><th>القيمة</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>مجموع القبلي</td><td id="preScore">—</td></tr>
+                  <tr><td>متوسط القبلي</td><td id="preAvg">—</td></tr>
+                  <tr><td>مجموع البعدي</td><td id="postScore">—</td></tr>
+                  <tr><td>متوسط البعدي</td><td id="postAvg">—</td></tr>
+                  <tr><td>مقدار التحسن</td><td id="improvement">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:16px">
+            <h3>قراءة أولية للنتيجة</h3>
+            <p id="resultInterpretation">لا توجد بيانات مكتملة حتى الآن.</p>
+            <div class="card-actions" style="margin-top:12px">
+              <button class="btn btn-warning" onclick="exportResultsJSON()">تنزيل النتائج JSON</button>
+              <button class="btn btn-danger" onclick="clearStoredData()">مسح جميع البيانات المحفوظة</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="certificate" class="section">
+          <div class="certificate">
+            <div class="badge" style="margin:0 auto 18px auto; width:max-content;">🏅 شهادة إتمام</div>
+            <h2>شهادة إتمام البرنامج التدريبي</h2>
+            <p class="small"><strong>إعداد وتصميم البرنامج:</strong> Ahmed</p>
+            <p>تشهد منصة المعلم الذكي بأن المتدرب الآتي اسمه قد أكمل البرنامج التدريبي بنجاح.</p>
+            <div class="certificate-name" id="certificateName">اسم المتدرب</div>
+            <p id="certificateLine">بعد الانتهاء من الاستبيان القبلي والبعدي والوحدات التدريبية.</p>
+            <div class="divider"></div>
+            <p class="small">عنوان البرنامج: استخدام أدوات الذكاء الاصطناعي التوليدي في التعليم</p>
+            <p class="small" id="certificateDate">التاريخ: —</p>
+            <div class="card-actions no-print" style="justify-content:center;margin-top:20px">
+              <button class="btn btn-primary" onclick="window.print()">طباعة الشهادة</button>
+              <button class="btn btn-secondary" onclick="refreshCertificate()">تحديث بيانات الشهادة</button>
+            </div>
+            <p class="footer-note">هذه الشهادة مخصصة للاستخدام التدريبي ويمكن مواءمة صياغتها حسب الجهة المنفذة.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+      <footer class="site-footer">جميع الحقوق محفوظة © إعداد وتصميم: Ahmed - 2026</footer>
+  </div>
+
+  <script>
+    const likertLabels = [
+      {value:5,label:'موافق بشدة'},
+      {value:4,label:'موافق'},
+      {value:3,label:'محايد'},
+      {value:2,label:'غير موافق'},
+      {value:1,label:'غير موافق بشدة'}
+    ];
+
+    const preStatements = [
+      'أفهم مفهوم الذكاء الاصطناعي التوليدي واستخداماته في التعليم.',
+      'أستطيع التمييز بين الاستخدام المفيد والاستخدام غير المناسب لأدوات الذكاء الاصطناعي.',
+      'أمتلك معرفة أولية بكيفية توظيف الذكاء الاصطناعي في تخطيط الدروس.',
+      'أعرف كيف أستخدم الأوامر النصية المناسبة للحصول على مخرجات أفضل.',
+      'أتحقق من دقة المعلومات التي تنتجها أدوات الذكاء الاصطناعي قبل استخدامها.',
+      'أدرك أهمية حماية خصوصية الطلاب عند استخدام الأدوات الرقمية.'
+    ];
+
+    const postStatements = [
+      'أصبحت أكثر قدرة على استخدام أدوات الذكاء الاصطناعي التوليدي في عملي التعليمي.',
+      'أصبحت أصوغ Prompts بصورة أوضح وأكثر فاعلية.',
+      'أستطيع إعداد خطط دروس وأنشطة وتقويمات بمساعدة الذكاء الاصطناعي بكفاءة أعلى.',
+      'أصبحت أكثر التزامًا بالتحقق من المخرجات قبل استخدامها تربويًا.',
+      'أصبحت أعي الجوانب الأخلاقية والخصوصية المرتبطة باستخدام الذكاء الاصطناعي.',
+      'أرى أن البرنامج ساعدني في تحسين كفاءتي في أداء المهام التعليمية.'
+    ];
+
+    const modules = {
+      1: {
+        title:'الوحدة 1: مدخل إلى الذكاء الاصطناعي التوليدي في التعليم',
+        intro:'تركز هذه الوحدة على بناء أساس مفاهيمي واضح للمعلم قبل الانتقال إلى التطبيق.',
+        explanation:'الذكاء الاصطناعي التوليدي هو فئة من الأنظمة القادرة على إنتاج نصوص وصور وأفكار ومقترحات جديدة اعتمادًا على التعليمات التي يقدمها المستخدم. في البيئة التعليمية يمكن توظيفه في تبسيط الشرح، بناء خطط الدروس، توليد أمثلة، إعداد الأنشطة، وإنتاج أسئلة متنوعة. ومع ذلك، لا ينبغي التعامل معه بوصفه مصدرًا نهائيًا للحقيقة، بل أداة مساعدة تحتاج إلى مراجعة المعلم وخبرته المهنية.',
+        outcomes:[
+          'التعرف إلى المقصود بالذكاء الاصطناعي التوليدي.',
+          'فهم أهم الاستخدامات التعليمية الممكنة داخل الصف.',
+          'تمييز الفوائد والقيود المرتبطة بهذه الأدوات.',
+          'إدراك دور المعلم في التحقق والإشراف.'
+        ],
+        activity:'افتح إحدى الأدوات، واطلب منها شرح مفهوم علمي بسيط لطلاب صف محدد، ثم قارن الشرح بمستوى طلابك الحقيقي وعدّل اللغة أو الأمثلة عند الحاجة.',
+        prompt:'اشرح لي مفهوم [المفهوم] لطلاب الصف [الصف الدراسي] بطريقة مبسطة، مع مثال من الحياة اليومية، وثلاثة أسئلة قصيرة للتأكد من الفهم، ونشاط ختامي سريع داخل الصف.'
+      },
+      2: {
+        title:'الوحدة 2: تخطيط الدروس وصياغة الأهداف والأنشطة',
+        intro:'توضح هذه الوحدة كيف يمكن للمعلم تسريع التخطيط دون التفريط في الجودة التربوية.',
+        explanation:'يساعد الذكاء الاصطناعي التوليدي في بناء مسودة أولية لخطة الدرس، وصياغة أهداف تعليمية واضحة، واقتراح تمهيد وأنشطة ووسائل وتقويمات. لكن الاستخدام الفعّال يعتمد على دقة التوجيهات التي يكتبها المعلم، وقدرته على تكييف المخرجات مع زمن الحصة، وخصائص المتعلمين، ومتطلبات المنهج.',
+        outcomes:[
+          'صياغة هدف عام وأهداف سلوكية قابلة للقياس.',
+          'استخدام الأداة في بناء مسودة أولية لخطة درس.',
+          'اختيار نشاط مناسب ينسجم مع الهدف.',
+          'مراجعة الخطة وتكييفها تربويًا قبل اعتمادها.'
+        ],
+        activity:'اختر درسًا من مقررك الدراسي، ثم اطلب من الأداة إعداد خطة درس كاملة. بعد ذلك عدّل المخرجات بما يتناسب مع زمن الحصة، ومستوى الطلاب، والوسائل المتوفرة في مدرستك.',
+        prompt:'أنشئ لي خطة درس لمادة [المادة] للصف [الصف] حول موضوع [الموضوع] بحيث تشمل: التمهيد، الأهداف، استراتيجية التدريس، خطوات التنفيذ، نشاطًا فرديًا، نشاطًا جماعيًا، التقويم، والواجب المنزلي. اجعل الخطة مناسبة لحصة مدتها [المدة] دقيقة.'
+      },
+      3: {
+        title:'الوحدة 3: تصميم الأنشطة والتقويم والتغذية الراجعة',
+        intro:'تنتقل هذه الوحدة من التخطيط إلى تصميم التعلم النشط وقياس نواتج التعلم.',
+        explanation:'تستطيع أدوات الذكاء الاصطناعي مساعدة المعلم في إعداد أنشطة علاجية وإثرائية، وأسئلة متنوعة، ونماذج إجابة، وأفكار للتغذية الراجعة. تكمن القيمة الحقيقية في قدرة المعلم على تحديد نوع النشاط المطلوب، والفئة المستهدفة، ومستوى الصعوبة، وشكل التقويم الملائم.',
+        outcomes:[
+          'إنتاج أسئلة تقويمية متنوعة بمستويات مختلفة.',
+          'تصميم نشاط علاجي للمتعلمين الذين يواجهون صعوبات.',
+          'إعداد نشاط إثرائي للطلاب المتقدمين.',
+          'استخدام التغذية الراجعة لتحسين التعلم.'
+        ],
+        activity:'اطلب من إحدى الأدوات إنشاء عشرة أسئلة حول درس معين، ثم صنّفها حسب مستوى الصعوبة، واختر منها ما يناسب صفك الفعلي، وأضف سؤالًا من إعدادك أنت.',
+        prompt:'أنشئ لي مجموعة أنشطة وأسئلة تقويمية حول درس [اسم الدرس] للصف [الصف] تتضمن: 4 أسئلة سهلة، 3 متوسطة، 3 متقدمة، مع نموذج إجابة مختصر، واقتراح لعبارة تغذية راجعة إيجابية للطلاب.'
+      },
+      4: {
+        title:'الوحدة 4: الاستخدام المسؤول والتحقق من المخرجات',
+        intro:'تُعد هذه الوحدة أساسًا لضمان استخدام مهني وآمن للأدوات التوليدية داخل التعليم.',
+        explanation:'قد تنتج الأدوات التوليدية معلومات غير دقيقة أو عامة أو غير مناسبة للسياق التعليمي. لذلك يجب على المعلم التحقق من المخرجات، ومراجعة الأمثلة، وحماية الخصوصية، وتجنب إدخال البيانات الحساسة، والانتباه إلى التحيزات المحتملة. كما ينبغي توضيح أن الأداة تساعد في الإنجاز لكنها لا تلغي دور المعلم في الحكم والتقويم والمسؤولية.',
+        outcomes:[
+          'إدراك أهمية التحقق من صحة المعلومة قبل استخدامها.',
+          'فهم مخاطر إدخال البيانات الحساسة أو الشخصية.',
+          'تمييز الحاجة إلى المراجعة البشرية الدائمة.',
+          'تعزيز الاستخدام الأخلاقي والمهني للأداة.'
+        ],
+        activity:'اختر مخرجًا أنشأته الأداة في وحدة سابقة، ثم راجعه بحثًا عن نقاط تحتاج إلى تصحيح أو تبسيط أو تحسين، ودوّن التعديلات التي أجريتها قبل استخدامه مع الطلاب.',
+        prompt:'راجع النص التالي مراجعة تربوية وأخلاقية، وحدد لي: ما المعلومات التي تحتاج إلى تحقق؟ وما الأجزاء التي قد تكون غير مناسبة لطلاب الصف [الصف]؟ وما التعديلات اللازمة قبل استخدامه في البيئة التعليمية؟ النص: [الصق النص هنا]'
+      }
+    };
+
+    function showSection(id, btn=null){
+      document.querySelectorAll('.section').forEach(sec=>sec.classList.remove('active'));
+      const target = document.getElementById(id);
+      if(target) target.classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+      const autoBtn = btn || document.querySelector(`.nav-btn[data-target="${id}"]`);
+      if(autoBtn) autoBtn.classList.add('active');
+      if(id==='results') loadResultsView();
+      if(id==='certificate') refreshCertificate();
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    function openModule(num){
+      const m = modules[num];
+      if(!m) return;
+      document.getElementById('moduleViewer').classList.remove('hidden');
+      document.getElementById('moduleTitle').textContent = m.title;
+      document.getElementById('moduleIntro').textContent = m.intro;
+      document.getElementById('moduleExplanation').textContent = m.explanation;
+      document.getElementById('moduleActivity').textContent = m.activity;
+      document.getElementById('modulePromptText').textContent = m.prompt;
+      const ul = document.getElementById('moduleOutcomes');
+      ul.innerHTML = '';
+      m.outcomes.forEach(item=>{
+        const li = document.createElement('li');
+        li.textContent = item;
+        ul.appendChild(li);
+      });
+      showSection('modules');
+      document.getElementById('moduleViewer').scrollIntoView({behavior:'smooth', block:'start'});
+    }
+
+    function renderSurveyQuestions(containerId, prefix, statements){
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      statements.forEach((statement, index)=>{
+        const q = document.createElement('div');
+        q.className = 'question';
+        q.innerHTML = `
+          <label>${index+1}. ${statement}</label>
+          <div class="likert">
+            ${likertLabels.map(item=>`
+              <label>
+                <input type="radio" name="${prefix}_${index+1}" value="${item.value}" required>
+                <span>${item.label}</span>
+              </label>
+            `).join('')}
+          </div>
+        `;
+        container.appendChild(q);
+      });
+    }
+
+    function copyText(id){
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(()=>alert('تم نسخ النص بنجاح'));
+    }
+
+    function getIdentity(){
+      return {
+        traineeName: document.getElementById('traineeName')?.value?.trim() || '',
+        subjectName: document.getElementById('subjectName')?.value?.trim() || '',
+        schoolName: document.getElementById('schoolName')?.value?.trim() || ''
+      };
+    }
+
+    function fillSavedIdentity(){
+      const stored = JSON.parse(localStorage.getItem('teacherAIResults') || '{}');
+      if(stored.identity){
+        document.getElementById('traineeName').value = stored.identity.traineeName || '';
+        document.getElementById('subjectName').value = stored.identity.subjectName || '';
+        document.getElementById('schoolName').value = stored.identity.schoolName || '';
+        alert('تم استرجاع البيانات الأساسية المحفوظة');
+      } else {
+        alert('لا توجد بيانات محفوظة بعد');
+      }
+    }
+
+    function collectSurveyValues(formEl, prefix, count){
+      const values = [];
+      for(let i=1;i<=count;i++){
+        const checked = formEl.querySelector(`input[name="${prefix}_${i}"]:checked`);
+        values.push(checked ? Number(checked.value) : null);
+      }
+      return values;
+    }
+
+    function sumValues(arr){
+      return arr.reduce((a,b)=>a+(Number(b)||0),0);
+    }
+
+    function avgValues(arr){
+      if(!arr.length) return 0;
+      return (sumValues(arr) / arr.length).toFixed(2);
+    }
+
+    function saveResults(payload){
+      localStorage.setItem('teacherAIResults', JSON.stringify(payload));
+      localStorage.setItem('teacherAIResultsDate', new Date().toLocaleString('ar-SA'));
+    }
+
+    document.getElementById('preSurveyForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const identity = getIdentity();
+      if(!identity.traineeName){
+        alert('يرجى إدخال اسم المتدرب');
+        return;
+      }
+      const answers = collectSurveyValues(this, 'pre', preStatements.length);
+      const data = JSON.parse(localStorage.getItem('teacherAIResults') || '{}');
+      data.identity = identity;
+      data.pre = {
+        answers,
+        score: sumValues(answers),
+        avg: avgValues(answers)
+      };
+      data.savedAt = new Date().toLocaleString('ar-SA');
+      saveResults(data);
+      const box = document.getElementById('preSurveyStatus');
+      box.classList.remove('hidden');
+      box.innerHTML = `تم حفظ الاستبيان القبلي بنجاح. مجموع الدرجات: <strong>${data.pre.score}</strong> | المتوسط: <strong>${data.pre.avg}</strong>`;
+      refreshCertificate();
+    });
+
+    document.getElementById('postSurveyForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const data = JSON.parse(localStorage.getItem('teacherAIResults') || '{}');
+      const answers = collectSurveyValues(this, 'post', postStatements.length);
+      data.post = {
+        answers,
+        score: sumValues(answers),
+        avg: avgValues(answers),
+        reflection: document.getElementById('reflection').value.trim()
+      };
+      data.savedAt = new Date().toLocaleString('ar-SA');
+      saveResults(data);
+      const improvement = data.pre ? (data.post.score - data.pre.score) : '—';
+      const box = document.getElementById('postSurveyStatus');
+      box.classList.remove('hidden');
+      box.innerHTML = `تم حفظ الاستبيان البعدي بنجاح. مجموع الدرجات: <strong>${data.post.score}</strong> | المتوسط: <strong>${data.post.avg}</strong> | التحسن: <strong>${improvement}</strong>`;
+      loadResultsView();
+      refreshCertificate();
+    });
+
+    function loadResultsView(){
+      const data = JSON.parse(localStorage.getItem('teacherAIResults') || '{}');
+      document.getElementById('resName').textContent = data.identity?.traineeName || '—';
+      document.getElementById('resSubject').textContent = data.identity?.subjectName || '—';
+      document.getElementById('resSchool').textContent = data.identity?.schoolName || '—';
+      document.getElementById('resDate').textContent = data.savedAt || '—';
+      document.getElementById('preScore').textContent = data.pre?.score ?? '—';
+      document.getElementById('preAvg').textContent = data.pre?.avg ?? '—';
+      document.getElementById('postScore').textContent = data.post?.score ?? '—';
+      document.getElementById('postAvg').textContent = data.post?.avg ?? '—';
+
+      let improvementText = '—';
+      let interpretation = 'لا توجد بيانات مكتملة حتى الآن.';
+      if(data.pre && data.post){
+        const improvement = data.post.score - data.pre.score;
+        improvementText = improvement;
+        if(improvement > 0){
+          interpretation = `تشير البيانات الأولية إلى وجود تحسن مقداره ${improvement} درجة بين القياس القبلي والبعدي، وهو مؤشر مبدئي على استفادة المتدرب من البرنامج التدريبي.`;
+        } else if(improvement === 0){
+          interpretation = 'لم يظهر فرق عددي بين القياس القبلي والبعدي في آخر حفظ، وقد يتطلب ذلك مراجعة التطبيق أو الإجابات.';
+        } else {
+          interpretation = `النتيجة الحالية تُظهر انخفاضًا مقداره ${Math.abs(improvement)} درجة، ويستحسن مراجعة التطبيق أو التحقق من إدخال الإجابات.`;
+        }
+      }
+      document.getElementById('improvement').textContent = improvementText;
+      document.getElementById('resultInterpretation').textContent = interpretation;
+    }
+
+    function exportResultsJSON(){
+      const data = localStorage.getItem('teacherAIResults');
+      if(!data){
+        alert('لا توجد نتائج محفوظة لتصديرها');
+        return;
+      }
+      const blob = new Blob([data], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'teacher-ai-results.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function clearStoredData(){
+      const ok = confirm('هل تريد حذف جميع البيانات المحفوظة داخل المتصفح؟');
+      if(!ok) return;
+      localStorage.removeItem('teacherAIResults');
+      localStorage.removeItem('teacherAIResultsDate');
+      location.reload();
+    }
+
+    function refreshCertificate(){
+      const data = JSON.parse(localStorage.getItem('teacherAIResults') || '{}');
+      const name = data.identity?.traineeName || 'اسم المتدرب';
+      document.getElementById('certificateName').textContent = name;
+      document.getElementById('certificateDate').textContent = `التاريخ: ${data.savedAt || new Date().toLocaleDateString('ar-SA')}`;
+      if(data.pre && data.post){
+        const diff = data.post.score - data.pre.score;
+        document.getElementById('certificateLine').textContent = `أكمل متطلبات البرنامج، وتم حفظ الاستبيانين القبلي والبعدي. مقدار التحسن المسجل: ${diff} درجة.`;
+      } else {
+        document.getElementById('certificateLine').textContent = 'بعد الانتهاء من الاستبيان القبلي والبعدي والوحدات التدريبية.';
+      }
+    }
+
+    function copyResultSummary(){
+      const data = JSON.parse(localStorage.getItem('teacherAIResults') || '{}');
+      let text = `اسم المتدرب: ${data.identity?.traineeName || '—'}\n`;
+      text += `التخصص: ${data.identity?.subjectName || '—'}\n`;
+      text += `مجموع القبلي: ${data.pre?.score ?? '—'} | متوسط القبلي: ${data.pre?.avg ?? '—'}\n`;
+      text += `مجموع البعدي: ${data.post?.score ?? '—'} | متوسط البعدي: ${data.post?.avg ?? '—'}\n`;
+      text += `تعليق المتدرب: ${data.post?.reflection || '—'}`;
+      navigator.clipboard.writeText(text).then(()=>alert('تم نسخ ملخص النتائج'));
+    }
+
+    renderSurveyQuestions('preQuestions', 'pre', preStatements);
+    renderSurveyQuestions('postQuestions', 'post', postStatements);
+    loadResultsView();
+    refreshCertificate();
+  </script>
+</body>
+</html>
